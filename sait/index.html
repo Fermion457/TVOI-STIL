@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТВОЙ СТИЛЬ — Салон красоты</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+<style>
+body { font-family: 'Inter', sans-serif; }
+h1,h2,h3 { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-white to-pink-50 text-gray-800">
+
+<header class="text-center py-16 bg-pink-200">
+<h1 class="text-5xl font-bold mb-4">ТВОЙ СТИЛЬ</h1>
+<p class="text-lg">Салон красоты — место, где рождается уверенность</p>
+</header>
+
+<section id="services" class="py-16 px-6 md:px-20 text-center">
+<h2 class="text-3xl font-bold mb-10 text-pink-700">Наши услуги</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="p-6 rounded-2xl shadow-lg bg-white">
+<h3 class="text-xl font-semibold mb-2">Маникюр</h3>
+<p>Классический, аппаратный, гель-лак, дизайн ногтей.</p>
+</div>
+<div class="p-6 rounded-2xl shadow-lg bg-white">
+<h3 class="text-xl font-semibold mb-2">Стрижки и окрашивание</h3>
+<p>Современные техники стрижек, окрашивание любой сложности.</p>
+</div>
+<div class="p-6 rounded-2xl shadow-lg bg-white">
+<h3 class="text-xl font-semibold mb-2">Ресницы и дреды</h3>
+<p>Наращивание, ламинирование ресниц, плетение и уход за дредами.</p>
+</div>
+</div>
+</section>
+
+<section id="gallery" class="bg-pink-50 py-16 px-6 md:px-20 text-center">
+<h2 class="text-3xl font-bold mb-10 text-pink-600">Наши работы</h2>
+
+<!-- Swiper -->
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><img src="images/viravnivanie1.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+    <div class="swiper-slide"><img src="images/dredi1.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+    <div class="swiper-slide"><img src="images/dredi2.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+    <div class="swiper-slide"><img src="images/dredi3.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+    <div class="swiper-slide"><img src="images/manicure1.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+    <div class="swiper-slide"><img src="images/manicure2.jpg" loading="lazy" class="w-full h-auto max-w-[400px] mx-auto rounded-2xl shadow" /></div>
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+
+</section>
+
+<section id="booking" class="py-16 px-6 md:px-20 text-center">
+<h2 class="text-3xl font-bold mb-8 text-pink-700">Онлайн-запись</h2>
+<form action="https://formspree.io/f/xeopazyr" method="POST" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow">
+<input type="text" name="name" placeholder="Ваше имя" class="w-full p-3 mb-4 border rounded-xl" required>
+<input type="tel" name="phone" placeholder="Телефон" class="w-full p-3 mb-4 border rounded-xl" required>
+<select name="service" class="w-full p-3 mb-4 border rounded-xl">
+<option>Маникюр</option>
+<option>Стрижка</option>
+<option>Ресницы</option>
+<option>Дреды</option>
+<option>Окраска волос</option>
+</select>
+<button type="submit" class="w-full py-3 bg-pink-700 text-white rounded-xl hover:bg-pink-500">Записаться</button>
+</form>
+<p class="mt-4 text-gray-600 text-sm">После отправки формы вы получите подтверждение на e-mail.</p>
+</section>
+
+<footer id="contact" class="bg-pink-200 text-gray-800 py-16 px-6 md:px-20 text-center">
+<h2 class="text-3xl font-bold mb-4 text-pink-700">Контакты</h2>
+<p>📍 С. Безыменное, ул. Садовая, д. 66</p>
+<p>📞 +7 949 529-04-30</p>
+<div class="mt-8">
+<iframe src="https://www.google.com/maps?q=С.+Безыменное,+ул.+Садовая,+66&output=embed" class="w-full h-64 rounded-2xl border-0"></iframe>
+</div>
+</footer>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+var swiper = new Swiper(".mySwiper", {
+  slidesPerView: 1,
+  spaceBetween: 20,
+  loop: true,
+  lazy: true,
+  pagination: { el: ".swiper-pagination", clickable: true },
+  navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  breakpoints: {
+    640: { slidesPerView: 2, spaceBetween: 20 },
+    1024: { slidesPerView: 3, spaceBetween: 30 },
+  }
+});
+</script>
+
+</body>
+</html>
